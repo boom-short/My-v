@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+
+<html data-kite-r="t0" data-kite-recipe='{"v":1,"p":768,"r":[],"m":{"d":{"c":[{"e":["t0"],"s":[{},{"t0":{"t":{"data-theme":"light"}}}],"k":{"t1u":{"0":1,"1":0}}},{"e":["t7a"],"s":[{},{"t7a":{"r":["open"]}}],"k":{"t7h":{"0":1}}},{"e":["t1g"],"s":[{},{"t1g":{"a":["open"]}}],"k":{"t1e":{"0":1,"1":0}}}],"sc":null},"p":{"c":[{"e":["t0"],"s":[{},{"t0":{"t":{"data-theme":"light"}}}],"k":{"t1u":{"0":1,"1":0}}},{"e":["t24","t1"],"s":[{},{"t24":{"a":["open"]},"t1":{"a":["drawer-open"]}}],"k":{"t1z":{"0":1}}},{"e":["t1g"],"s":[{},{"t1g":{"a":["open"]}}],"k":{"t1e":{"0":1,"1":0}}},{"e":["t2y"],"s":[{},{"t2y":{"k":{"rm":[],"add":[]}}}],"k":{"t2y":{"0":1}}}]}}}' data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="default-src 'none'; script-src 'sha256-3fCEKQqHEa2hnmJqZsVerflzigo6kEM69RpOFxgvTfg='; img-src 'self' file: data: blob:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; media-src 'self' file: data:; base-uri 'none'; form-action 'none'; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com https://maps.google.com" http-equiv="Content-Security-Policy"/>
+
+<meta content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" name="viewport"/>
+<title>BJ JavaScript Obfuscator</title>
+<meta content="Obfuscate your JavaScript code to make it unreadable. By @bj_coder" name="description"/>
+
+
+
+<link href="files/css2.css" rel="stylesheet"/>
+
+<link href="files/all.min.css" rel="stylesheet"/>
+<style>
+    /* ════════════════════════════════════════════════════════════════
+       SNIPPET — Complete Design System (Merged with BJ Obfuscator)
+       ════════════════════════════════════════════════════════════════ */
+
+    /* ── Tokens ── */
+    :root {
+      /* Border radius set to 0 for strict square design */
+      --r: 0px; --rs: 0px; --rx: 0px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
+
+    :root, [data-theme=dark] {
+      --bg:   #080809;
+      --bg2:  #0e0e10;
+      --sur:  #141416;
+      --sur2: #1c1c1f;
+      --sur3: #242428;
+      --bd:   #2a2a2e;
+      --bd2:  #1e1e22;
+      --tx:   #e2ddd6;
+      --tm:   #8a8680;
+      --td:   #56534e;
+      --ac:   #c8b88a;
+      --aci:  #120f08;
+      --acs:  #ddd0aa;
+      --ok:   #6dbd8a;
+      --err:  #e06c75;
+      --wrn:  #e5c07b;
+      --info: #61afef;
+      --sh:   0 8px 40px rgba(0,0,0,.55);
+      --shs:  0 2px 16px rgba(0,0,0,.4);
+      --code: #0b0b0c;
+      color-scheme: dark;
+    }
+
+    [data-theme=light] {
+      --bg:   #f0e9d8;
+      --bg2:  #e8dfc8;
+      --sur:  #faf5ea;
+      --sur2: #efe6d0;
+      --sur3: #e6dcc8;
+      --bd:   #d8ccb0;
+      --bd2:  #e2d9c0;
+      --tx:   #1e1c18;
+      --tm:   #6e6558;
+      --td:   #a89e8c;
+      --ac:   #1a1815;
+      --aci:  #faf5ea;
+      --acs:  #000;
+      --ok:   #3d7a52;
+      --err:  #c0392b;
+      --wrn:  #a0760a;
+      --info: #1a6fa0;
+      --sh:   0 8px 40px rgba(60,50,20,.14);
+      --shs:  0 2px 16px rgba(60,50,20,.1);
+      --code: #ede5cf;
+      color-scheme: light;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    /* True Responsive Base Typography */
+    html { 
+      font-size: 16px; 
+      scroll-behavior: smooth; 
+      overflow-x: hidden; 
+      width: 100%; 
+    }
+    
+    @media (max-width: 480px) {
+      html { font-size: 14.5px; } /* Slightly smaller for small mobile screens */
+    }
+    @media (min-width: 1440px) {
+      html { font-size: 17px; } /* Scales up nicely on large desktop monitors */
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; display: none !important; }
+    ::-webkit-scrollbar-thumb { background: var(--bd); border-radius: 0; }
+    ::selection { background: var(--ac); color: var(--aci); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; }
+
+    /* ── Typography helpers ── */
+    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+    .font-mono    { font-family: 'Ubuntu Mono', 'JetBrains Mono', monospace; }
+    .muted        { color: var(--tm); }
+    .dim          { color: var(--td); }
+    .sep          { color: var(--td); margin: 0 .1rem; }
+    .req          { color: var(--ac); }
+    .opt          { font-weight: 400; }
+    
+    /* ── CONTAINER SPACING FIX FOR ALL DEVICES (DESKTOP MODE INCLUDED) ── */
+    .container { 
+      width: 95%; 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+
+    /* Z-index stacking */
+    .navbar, main, #app, .modal-overlay, #toasts, .drawer-overlay, .verify-banner {
+      position: relative; z-index: 1;
+    }
+    .navbar         { z-index: 100; }
+    .drawer-overlay { z-index: 200; }
+    .modal-overlay  { z-index: 300; }
+    #toasts         { z-index: 500; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: .4rem; font-weight: 600; font-size: .85rem;
+      padding: .65rem 1.2rem; border-radius: var(--rs); /* 0px */
+      border: 1px solid transparent; cursor: pointer;
+      white-space: nowrap; text-decoration: none; font-family: 'Inter', sans-serif;
+      transition: transform .14s var(--ease), box-shadow .14s var(--ease),
+                  filter .14s var(--ease), background .14s, border-color .14s;
+    }
+    .btn-primary { background: var(--ac); color: var(--aci); border-color: var(--ac); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shs); filter: brightness(1.06); }
+    .btn-ghost   { background: transparent; color: var(--tx); border-color: var(--bd); }
+    .btn-ghost:hover { border-color: var(--tm); background: var(--sur2); transform: translateY(-1px); }
+    .btn-sm      { padding: .45rem .85rem; font-size: .8rem; }
+    .btn-lg      { padding: .75rem 1.5rem; font-size: .95rem; }
+    .btn-full    { width: 100%; justify-content: center; }
+
+    /* ── Cards & Inputs ── */
+    .card {
+      background: var(--sur); border: 1px solid var(--bd);
+      border-radius: var(--r); /* 0px */
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .card:hover { border-color: var(--td); }
+    
+    .field-label { font-size: .85rem; font-weight: 600; color: var(--tm); display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .field-input {
+      background: var(--sur2); border: 1px solid var(--bd);
+      border-radius: var(--rx); /* 0px */
+      padding: .85rem;
+      color: var(--tx); font-size: .9rem; font-family: 'Ubuntu Mono', monospace;
+      outline: none; transition: border-color .13s; width: 100%;
+      resize: vertical;
+    }
+    .field-input:focus { border-color: var(--ac); }
+    .field-input::placeholder { color: var(--td); }
+
+    /* Toggle switch */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem .95rem;
+      background: var(--sur2); border: 1px solid var(--bd);
+      border-radius: var(--rx); /* 0px */
+      gap: .75rem;
+      width: 100%;
+    }
+    .toggle-title { font-size: .85rem; font-weight: 600; color: var(--tx); }
+    .toggle-sub   { font-size: .75rem; margin-top: .05rem; color: var(--tm); }
+    .toggle-switch { position: relative; display: inline-block; cursor: pointer; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track {
+      display: block; width: 38px; height: 20px; border-radius: 0; /* Square toggles */
+      background: var(--bd); position: relative; transition: background .18s;
+    }
+    .toggle-thumb {
+      position: absolute; top: 3px; left: 3px;
+      width: 14px; height: 14px; border-radius: 0; /* Square toggles */
+      background: var(--tm); transition: left .18s var(--ease), background .18s;
+    }
+    .toggle-switch input:checked ~ .toggle-track { background: var(--ac); }
+    .toggle-switch input:checked ~ .toggle-track .toggle-thumb { left: 21px; background: var(--aci); }
+
+    /* ── Theme Dropdown Styles ── */
+    .theme-picker-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .theme-picker-btn {
+      background: var(--sur2);
+      border: 1px solid var(--bd);
+      color: var(--tm);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rx); /* 0px */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .theme-picker-btn:hover {
+      color: var(--tx);
+    }
+    .theme-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 0.5rem;
+      background: var(--sur);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      width: 180px;
+      padding: 0.5rem;
+      box-shadow: var(--sh);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.2s var(--ease);
+      z-index: 500;
+    }
+    .theme-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .theme-dd-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--tm);
+      letter-spacing: 0.05em;
+      padding: 0.5rem;
+      text-transform: uppercase;
+    }
+    .theme-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--tx);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .theme-option:hover {
+      background: var(--sur2);
+    }
+    .theme-color-circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      position: relative;
+    }
+    .theme-option.active .theme-color-circle::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--bg2) 92%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--bd) 60%, transparent);
+      transition: background .3s;
+    }
+    .nav-inner {
+      display: flex; align-items: center; gap: .6rem; height: 60px;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem;
+      display: flex; align-items: center; gap: .4rem; flex-shrink: 0; cursor: pointer;
+      letter-spacing: -.01em;
+    }
+    .brand-mark { color: var(--ac); }
+    .nav-links { display: flex; align-items: center; gap: .2rem; margin-left: 1rem; }
+    .nav-link {
+      padding: .45rem .8rem; border-radius: var(--rx); /* 0px */
+      font-size: .9rem; color: var(--tm); font-weight: 500;
+      transition: color .13s, background .13s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--tx); background: var(--sur2); }
+    .nav-actions { margin-left: auto; display: flex; align-items: center; gap: .6rem; }
+    .nav-auth-group { display: flex; align-items: center; gap: .5rem; }
+    
+    /* Theme button */
+    .theme-btn {
+      width: 44px; height: 23px; border-radius: 0; /* Square */
+      border: 1px solid var(--bd); background: var(--sur2);
+      cursor: pointer; position: relative; flex-shrink: 0;
+      transition: border-color .2s;
+    }
+    .theme-btn .knob {
+      position: absolute; top: 2.5px; left: 2.5px;
+      width: 16px; height: 16px; border-radius: 0; /* Square */
+      background: var(--ac); transition: left .22s var(--ease);
+    }
+    [data-theme=light] .theme-btn .knob { left: 23px; }
+
+    /* Hamburger */
+    .ham-btn {
+      display: none; width: 36px; height: 36px;
+      background: var(--sur2); border: 1px solid var(--bd);
+      color: var(--tm); border-radius: var(--rx); /* 0px */
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    
+    /* Mobile / Tablet adjustments */
+    @media (max-width: 768px) {
+      .ham-btn { display: flex; }
+      .nav-links { display: none; }
+      .nav-auth-group { display: none; }
+    }
+
+    /* ── Mobile drawer ── */
+    .drawer-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.78);
+      opacity: 0; visibility: hidden;
+      transition: opacity .22s, visibility .22s;
+    }
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; height: 100%;
+      width: min(85vw, 320px); background: var(--sur);
+      border-left: 1px solid var(--bd);
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .26s var(--ease);
+    }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem; border-bottom: 1px solid var(--bd);
+    }
+    .drawer-close {
+      width: 32px; height: 32px; border-radius: var(--rx); /* 0px */
+      background: var(--sur2); border: 1px solid var(--bd);
+      color: var(--tm); font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 1rem; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      letter-spacing: .08em; color: var(--td); padding: .5rem .6rem .3rem;
+    }
+    .drawer-item {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .65rem .75rem; border-radius: var(--rx); /* 0px */
+      font-size: .95rem; font-weight: 500; color: var(--tm);
+      transition: background .12s, color .12s;
+      cursor: pointer; border: none; background: none;
+      width: 100%; text-align: left; font-family: inherit; text-decoration: none;
+    }
+    .drawer-item:hover { background: var(--sur2); color: var(--tx); }
+    body.drawer-open { overflow: hidden; }
+
+    /* ── HOME HERO ── */
+    .hero-section {
+      position: relative; padding: 5rem 0 3rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--bd) 60%, transparent);
+      text-align: center;
+    }
+    .bg-decor { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg-decor svg { width: 100%; height: 100%; display: block; }
+    
+    .hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem 1rem; border-radius: 0; /* Square */
+      border: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--sur2) 80%, transparent);
+      font-size: .75rem; letter-spacing: .09em; color: var(--td);
+    }
+    .kicker-dot { width: 8px; height: 8px; border-radius: 0; background: var(--ac); flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(.85)} }
+    
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+      font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.15; letter-spacing: -.035em;
+    }
+    .hero-accent { color: var(--ac); }
+    .hero-desc { font-size: 1.05rem; line-height: 1.8; color: var(--tm); max-width: 600px; }
+
+    /* ── Layout & Grids (Fixed for full responsiveness) ── */
+    .section { padding: 3rem 0; }
+    
+    /* Option & Blacklist Container */
+    .grid-2 { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 1.5rem; 
+      align-items: start;
+    }
+    
+    /* Blacklist items container */
+    .grid-3 { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); 
+      gap: 0.85rem; 
+    }
+
+    /* Make grid-2 stack on tablets and smaller */
+    @media (max-width: 850px) { 
+      .grid-2 { grid-template-columns: 1fr; } 
+    }
+    /* Enhance grid-3 for very large screens */
+    @media (min-width: 1400px) {
+      .grid-3 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    }
+
+    /* ── How to Use ── */
+    .step-box { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: var(--sur2); border: 1px solid var(--bd); border-radius: var(--rx); /* 0px */ }
+    .step-num { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ac) 15%, transparent); border: 1px dashed var(--ac); color: var(--ac); font-family: 'Space Grotesk', sans-serif; font-weight: 700; border-radius: 0; /* Square */ }
+    .step-content h4 { font-size: .9rem; font-weight: 600; color: var(--tx); margin-bottom: .2rem; }
+    .step-content p { font-size: .75rem; color: var(--tm); }
+
+    /* ── Footer ── */
+    .app-footer { text-align: center; padding: 3rem 0; color: var(--tm); font-size: .85rem; border-top: 1px solid var(--bd); margin-top: 2rem; }
+    .app-footer a { color: var(--ac); text-decoration: underline dotted; }
+
+    /* ── Floating Donate ── */
+    .donate-btn {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: var(--ac); color: var(--aci); border: none;
+      padding: 0.9rem 1.4rem; border-radius: 0; /* Square */
+      font-weight: 600; font-size: .95rem;
+      display: flex; align-items: center; gap: .6rem; cursor: pointer;
+      box-shadow: var(--shs); transition: transform 0.2s, filter 0.2s;
+    }
+    .donate-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    /* ── Modals & Toasts ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.8);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem; opacity: 0; visibility: hidden;
+      transition: opacity .18s var(--ease), visibility .18s var(--ease);
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      width: 100%; max-width: 450px; background: var(--sur); border: 1px solid var(--bd);
+      border-radius: var(--r); /* 0px */
+      padding: 2rem; transform: scale(.96) translateY(8px);
+      transition: transform .18s var(--ease);
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+    .modal-title { font-size: 1.4rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; margin-bottom: .75rem; }
+    
+    #toasts {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 500;
+      display: flex; flex-direction: column; gap: .5rem; align-items: flex-start;
+    }
+    .toast {
+      background: color-mix(in srgb, var(--sur) 92%, transparent);
+      border: 1px solid var(--bd); border-radius: var(--rs); /* 0px */
+      padding: .85rem 1.25rem; font-size: .9rem; font-weight: 600;
+      box-shadow: var(--sh); display: flex; align-items: center; gap: .6rem;
+      max-width: 400px; animation: tIn .18s var(--ease) forwards;
+    }
+    .toast.success { border-color: var(--ok); color: var(--ok); }
+    .toast.error { border-color: var(--err); color: var(--err); }
+    .toast.out { animation: tOut .18s var(--ease) forwards; }
+    @keyframes tIn  { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes tOut { to   { opacity: 0; transform: translateY(12px); } }
+
+  </style>
+<style data-kite-still="">*,*::before,*::after{animation-delay:0s!important;animation-duration:0s!important;animation-play-state:running!important;transition:none!important}</style><meta content="https://bj-obfuscator.vercel.app/" name="kite-copy"/></head>
+<body data-kite-r="t1">
+
+<div aria-hidden="true" class="bg-decor" id="bg-decor">
+<svg id="decor-svg" preserveaspectratio="xMidYMid slice" viewbox="0 0 1440 900"><text fill="var(--ac)" font-family="JetBrains Mono, monospace" font-size="13.453862002979369" opacity="0.14" x="125.79255963655325" y="117.06769380332118">&gt;&gt;</text><text fill="var(--ac)" font-family="JetBrains Mono, monospace" font-size="20.105419539837207" opacity="0.12" x="423.4642182682483" y="122.01025197379985">&gt;&gt;</text><path d="M603.1829322481242 103.5367635532851 L621.3167907662265 121.67062207138744 L603.1829322481242 139.8044805894898" fill="none" opacity="0.29" stroke="var(--bd)" stroke-width="1.3" transform="rotate(13 603.1829322481242 121.67062207138744)"></path><circle cx="789.7650160063001" cy="38.5414307282773" fill="none" opacity="0.12" r="3.4976686520341413" stroke="var(--bd)" stroke-width="1"></circle><text fill="var(--ac)" font-family="JetBrains Mono, monospace" font-size="20.565762273773757" opacity="0.22" x="1025.359235655552" y="111.67959367582196">&gt;&gt;</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="16.60576825046953" opacity="0.13" x="1139.5831258880835" y="136.58169833096693">;</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="14.648599428195825" opacity="0.28" x="1392.3713022080267" y="127.71866659922124">;</text><text fill="var(--ac)" font-family="JetBrains Mono, monospace" font-size="21.352232974148063" opacity="0.15" x="132.7811663707966" y="323.56031414138715">&gt;&gt;</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="25.467450911415746" opacity="0.27" x="246.65659554292114" y="260.6239893037066">#</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="25.637130802588704" opacity="0.23" x="396.92558220906676" y="318.7609041716582">#</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="25.7928770958452" opacity="0.15" transform="rotate(6 632.7154048947172 256.2193726990994)" x="632.7154048947172" y="256.2193726990994">{</text><path d="M854.0608497894943 251.08034893843848 L837.8626261373136 267.2785725906193 L854.0608497894943 283.47679624280016" fill="none" opacity="0.19" stroke="var(--bd)" stroke-width="1.3" transform="rotate(-12 837.8626261373136 267.2785725906193)"></path><line opacity="0.15" stroke="var(--ac)" stroke-width="1.2" transform="rotate(1 994.7106736324348 242.93053341668673)" x1="987.8702141190267" x2="1001.5511331458429" y1="249.77099293009485" y2="236.0900739032786"></line><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="31.800828112978856" opacity="0.21" transform="rotate(14 1152.441322157155 269.69574655274624)" x="1152.441322157155" y="269.69574655274624">{</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="29.50004578881216" opacity="0.12" transform="rotate(-7 1298.0633193685505 228.76298525249257)" x="1298.0633193685505" y="228.76298525249257">{</text><circle cx="315.55670918998624" cy="503.3082657526961" fill="none" opacity="0.18" r="4.6416935621952895" stroke="var(--bd)" stroke-width="1"></circle><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="13.955024656776216" opacity="0.20" x="438.1732651960744" y="403.02109266558233">#</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="23.667704869909727" opacity="0.13" transform="rotate(10 596.0011980343252 466.4507667542549)" x="596.0011980343252" y="466.4507667542549">{</text><circle cx="983.4317416075584" cy="458.3023080051886" fill="none" opacity="0.12" r="4.7841730516101935" stroke="var(--bd)" stroke-width="1"></circle><path d="M1195.402598478875 392.5459486807581 L1178.3015390138426 409.64700814579055 L1195.402598478875 426.748067610823" fill="none" opacity="0.13" stroke="var(--bd)" stroke-width="1.3" transform="rotate(11 1178.3015390138426 409.64700814579055)"></path><path d="M1371.3945048976675 436.0337999426573 L1386.499494799802 451.13878984479186 L1371.3945048976675 466.2437797469264" fill="none" opacity="0.22" stroke="var(--bd)" stroke-width="1.3" transform="rotate(14 1371.3945048976675 451.13878984479186)"></path><path d="M106.96792237150015 565.292938334472 L93.41455262658903 578.8463080793831 L106.96792237150015 592.3996778242943" fill="none" opacity="0.21" stroke="var(--bd)" stroke-width="1.3" transform="rotate(9 93.41455262658903 578.8463080793831)"></path><path d="M274.44794683423106 600.2381777938477 L284.6868257688592 610.4770567284759 L274.44794683423106 620.715935663104" fill="none" opacity="0.23" stroke="var(--bd)" stroke-width="1.3" transform="rotate(-9 274.44794683423106 610.4770567284759)"></path><line opacity="0.20" stroke="var(--ac)" stroke-width="1.2" transform="rotate(-10 484.0371976397885 648.005025295329)" x1="478.35306315913533" x2="489.7213321204416" y1="653.6891597759821" y2="642.3208908146759"></line><path d="M639.1283012405004 615.2537964150098 L627.6573489392133 626.7247487162969 L639.1283012405004 638.1957010175839" fill="none" opacity="0.15" stroke="var(--bd)" stroke-width="1.3" transform="rotate(-4 627.6573489392133 626.7247487162969)"></path><circle cx="851.8798142279164" cy="608.5472038676273" fill="none" opacity="0.13" r="3.746962818709795" stroke="var(--bd)" stroke-width="1"></circle><circle cx="1034.362259110707" cy="664.4517599928554" fill="none" opacity="0.30" r="3.444553745083441" stroke="var(--bd)" stroke-width="1"></circle><line opacity="0.14" stroke="var(--ac)" stroke-width="1.2" transform="rotate(-3 1204.3757794047283 577.2759799670075)" x1="1197.2995926318429" x2="1211.4519661776137" y1="584.352166739893" y2="570.199793194122"></line><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="29.598922396530437" opacity="0.16" transform="rotate(-7 1339.2352746932004 609.3509934556904)" x="1339.2352746932004" y="609.3509934556904">{</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="27.025390845567124" opacity="0.24" x="53.77670066343223" y="836.8067599695595">;</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="18.403961694909796" opacity="0.30" x="307.48039287228625" y="792.0935684266342">#</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="27.355325793217993" opacity="0.22" transform="rotate(2 442.5710880305222 815.3758810603706)" x="442.5710880305222" y="815.3758810603706">{</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="17.97701215851419" opacity="0.10" transform="rotate(-11 593.046247899898 810.5274512998051)" x="593.046247899898" y="810.5274512998051">{</text><text fill="var(--ac)" font-family="JetBrains Mono, monospace" font-size="12.112103126067689" opacity="0.24" x="846.6245651604793" y="846.1151867628065">&gt;&gt;</text><circle cx="958.3182067800586" cy="823.8761505865314" fill="none" opacity="0.24" r="4.526690519648229" stroke="var(--bd)" stroke-width="1"></circle><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="20.65037368050771" opacity="0.19" transform="rotate(-15 1137.0051359819724 796.2873096443982)" x="1137.0051359819724" y="796.2873096443982">{</text><text fill="var(--bd)" font-family="JetBrains Mono, monospace" font-size="17.91877131355685" opacity="0.25" x="1361.9352081801233" y="863.3526187587759">#</text></svg>
+</div>
+
+<header class="navbar" id="navbar">
+<div class="nav-inner container">
+<a class="brand font-display" data-view="home" href="#">
+<span class="brand-mark">⟨/⟩</span>BJ Obfuscator
+      </a>
+<nav class="nav-links">
+<a class="nav-link active" data-view="home" href="#">Home</a>
+<a class="nav-link" href="https://t.me/bj_coder" target="_blank">Developer</a>
+</nav>
+<div class="nav-actions">
+
+<div class="theme-picker-wrapper" id="theme-picker-wrapper">
+<button aria-label="Pick Theme Color" class="theme-picker-btn" data-kite-r="t1e" id="theme-picker-btn">
+<i class="fas fa-palette"></i>
+</button>
+<div class="theme-dropdown" data-kite-r="t1g" id="theme-dropdown">
+<div class="theme-dd-label">Theme</div>
+<div class="theme-option active" data-color="#c8b88a">Gold <span class="theme-color-circle" style="background:#c8b88a; color:#c8b88a"></span></div>
+<div class="theme-option" data-color="#8b5cf6">Violet <span class="theme-color-circle" style="background:#8b5cf6; color:#8b5cf6"></span></div>
+<div class="theme-option" data-color="#0ea5e9">Sky <span class="theme-color-circle" style="background:#0ea5e9; color:#0ea5e9"></span></div>
+<div class="theme-option" data-color="#10b981">Emerald <span class="theme-color-circle" style="background:#10b981; color:#10b981"></span></div>
+<div class="theme-option" data-color="#f43f5e">Rose <span class="theme-color-circle" style="background:#f43f5e; color:#f43f5e"></span></div>
+<div class="theme-option" data-color="#f59e0b">Amber <span class="theme-color-circle" style="background:#f59e0b; color:#f59e0b"></span></div>
+</div>
+</div>
+<button aria-label="Toggle theme" class="theme-btn" data-kite-r="t1u" id="theme-btn"><span class="knob"></span></button>
+<div class="nav-auth-group" id="nav-guest">
+<button class="btn btn-primary btn-sm">
+<i class="fab fa-telegram-plane"></i> BJ_Devs
+          </button>
+</div>
+<button aria-label="Menu" class="ham-btn" data-kite-r="t1z" id="ham-btn">
+<svg fill="none" height="13" viewbox="0 0 17 13" width="17">
+<rect fill="currentColor" height="2" rx="1" width="17"></rect>
+<rect fill="currentColor" height="2" rx="1" width="13" y="5.5"></rect>
+<rect fill="currentColor" height="2" rx="1" width="9" y="11"></rect>
+</svg>
+</button>
+</div>
+</div>
+</header>
+
+<div class="drawer-overlay" data-kite-r="t24" id="drawer-overlay">
+<div class="drawer">
+<div class="drawer-head">
+<span class="font-display" style="font-weight:700">BJ Obfuscator</span>
+<button class="drawer-close" id="drawer-close">✕</button>
+</div>
+<div class="drawer-body">
+<div class="drawer-label">NAVIGATE</div>
+<a class="drawer-item" href="#">Home</a>
+<a class="drawer-item" href="https://t.me/bj_coder" target="_blank">Developer</a>
+<div class="drawer-label" style="margin-top:1rem">COMMUNITY</div>
+<button class="drawer-item">
+<i class="fab fa-telegram-plane"></i> BJ_Devs Channel
+        </button>
+</div>
+</div>
+</div>
+
+<main id="app">
+
+<section class="hero-section">
+<div class="container hero-inner">
+<div class="hero-kicker font-mono">
+<span class="kicker-dot"></span>
+          Protect your code · 100% Free
+        </div>
+<h1 class="hero-title font-display">
+          Make your JS unreadable.<br/><span class="hero-accent">Permanently secure.</span>
+</h1>
+<p class="hero-desc muted">
+          Advanced obfuscation for Raw JS &amp; Full HTML files. Prevent reverse engineering and protect your logic with a single click. (Cloud Engine)
+        </p>
+</div>
+</section>
+
+<div class="container section">
+
+<div class="card mb-6" style="margin-bottom: 2rem;">
+<label class="field-label">
+<span><i class="fas fa-code mr-1"></i> Input Code</span>
+<span class="muted">Length: <strong class="hero-accent" id="input-code-length">12</strong></span>
+</label>
+<textarea class="field-input" id="input-code" placeholder="Enter your JavaScript or full HTML code here..." style="min-height: 220px;">alert('XSS')</textarea>
+</div>
+
+<div style="margin-bottom: 2rem; text-align: center;">
+<button class="btn btn-primary" data-kite-r="t2y" id="obfuscate-button" style="width: 100%; font-size: 1.05rem; padding: 1rem; border-radius: var(--rs);" type="button">
+<i class="fas fa-lock"></i> Obfuscate Code
+        </button>
+</div>
+
+<div class="card mb-6" id="output-container" style="margin-bottom: 2rem; display: none;">
+<label class="field-label">
+<span><i class="fas fa-shield-alt mr-1"></i> Output Code</span>
+<span class="muted">Length: <strong class="hero-accent" id="output-code-length">0</strong></span>
+</label>
+<textarea class="field-input" id="output-code" readonly="" style="min-height: 220px; background: var(--code);"></textarea>
+
+<div style="display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap;">
+<button class="btn btn-ghost btn-sm" id="copy-button" type="button">
+<i class="fas fa-copy"></i> Copy
+          </button>
+<button class="btn btn-ghost btn-sm" id="download-button" type="button">
+<i class="fas fa-download"></i> Download
+          </button>
+<button class="btn btn-primary btn-sm" id="run-button" style="margin-left: auto;" type="button">
+<i class="fas fa-play"></i> Run Code
+          </button>
+</div>
+</div>
+
+<div class="grid-2" style="margin-bottom: 1rem;">
+
+<div class="card">
+<h3 class="font-display" style="font-size: 1.2rem; margin-bottom: 0.75rem;"><i class="fas fa-cogs hero-accent"></i> Options</h3>
+<div class="toggle-row">
+<div>
+<div class="toggle-title">Use variable</div>
+<div class="toggle-sub">Obfuscate using variables</div>
+</div>
+<label class="toggle-switch">
+<input checked="" id="option-use-variable" type="checkbox"/>
+<span class="toggle-track"><span class="toggle-thumb"></span></span>
+</label>
+</div>
+<div style="margin-top: 0.75rem;">
+<label class="field-label" style="font-size: 0.8rem;">Variable Candidates (except $ and _)</label>
+<input class="field-input" id="option-variable-candidates" style="padding: 0.6rem;" type="text" value="가나다あいう"/>
+</div>
+<div style="margin-top: 0.75rem;">
+<label class="field-label" style="font-size: 0.8rem;">Iteration Count (higher = shorter but slower)</label>
+<input class="field-input" id="option-iteration-count" min="1" style="padding: 0.6rem;" type="number" value="50"/>
+</div>
+<div class="toggle-row" style="margin-top: 0.75rem;">
+<div>
+<div class="toggle-title">NodeJS</div>
+<div class="toggle-sub">Add require, module, etc.</div>
+</div>
+<label class="toggle-switch">
+<input id="option-nodejs" type="checkbox"/>
+<span class="toggle-track"><span class="toggle-thumb"></span></span>
+</label>
+</div>
+</div>
+
+<div class="card">
+<h3 class="font-display" style="font-size: 1.2rem; margin-bottom: 0.75rem;"><i class="fas fa-ban hero-accent"></i> Blacklist Chars</h3>
+<div class="grid-3">
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Upper case</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input checked="" id="blacklist-upper-case" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Lower case</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input checked="" id="blacklist-lower-case" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Number</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-number" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Space ( )</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-space" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Dollar ($)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-dollar" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Percent (%)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-percent" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Asterisk (*)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-asterisk" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Underscore (_)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-underscore" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Equals (=)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input disabled="" id="blacklist-equals" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Single (')</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-single-quotes" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Double (" )</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-double-quotes" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Backtick (`)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-backtick" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Dot (.)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-dot" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Slash (/)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-slash" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Backslash (\)</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-backslash" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Curly {}</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-curly-brackets" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+<div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+<span class="toggle-title" style="font-size: 0.8rem;">Angle &lt;&gt;</span>
+<label class="toggle-switch" style="transform: scale(0.85);"><input id="blacklist-angle-brackets" type="checkbox"/><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<footer class="app-footer">
+<div class="container">
+<p>Developer <a href="https://t.me/BJ_Devs" target="_blank">BJ Tricks</a></p>
+<p>Thx To All Users And Contributors.</p>
+<p style="margin-top: 0.75rem;">© 2026 BJ Tricks. All rights reserved.</p>
+</div>
+</footer>
+
+<button class="donate-btn" id="donateBtn" type="button">
+<i class="fas fa-hand-holding-heart"></i> Donate
+  </button>
+
+<div class="modal-overlay" data-kite-r="t7a" id="telegram-popup">
+<div class="modal" style="text-align: center;">
+<h3 class="modal-title font-display">Join Our Community!</h3>
+<p class="muted" style="margin-bottom: 1.75rem; font-size: 1rem;">Connect with us on Telegram for updates, tools, and premium support.</p>
+<div style="display: flex; gap: 1rem;">
+<button class="btn btn-primary" id="open-link-btn" style="flex: 1;" type="button"><i class="fab fa-telegram-plane"></i> Join Now</button>
+<button class="btn btn-ghost" data-kite-r="t7h" id="close-popup-btn" style="flex: 1;" type="button">Maybe Later</button>
+</div>
+</div>
+</div>
+
+<div id="toasts"></div>
+
+
+
+
+
+
+<script>// Replays what record-states.js learned on the live page: the classes, inline
+// styles and state attributes the site's own scripts changed on a phone-sized
+// screen, while scrolling, and when a control was clicked. A recorded control's
+// click is the recording's alone; Kite's builder scripts handle the rest.
+(() => {
+  const root = document.documentElement;
+  let recipe;
+  try {
+    recipe = JSON.parse(root.getAttribute('data-kite-recipe') || '');
+  } catch {
+    return;
+  }
+  if (!recipe || recipe.v !== 1) return;
+  // Style rules the live site's script added while the recorded parts showed.
+  if (typeof recipe.css === 'string' && recipe.css) {
+    const style = document.createElement('style');
+    style.setAttribute('data-kite-recorded', '');
+    style.textContent = recipe.css;
+    document.head.appendChild(style);
+  }
+  const tracked = name =>
+    name === 'hidden' ||
+    name === 'open' ||
+    name === 'inert' ||
+    (/^(aria|data)-/.test(name) && !name.startsWith('data-kite'));
+  const byId = new Map();
+  for (const el of document.querySelectorAll('[data-kite-r]'))
+    byId.set(el.getAttribute('data-kite-r'), el);
+  // An element inside a piece a control inserts exists only once it is inserted.
+  const find = id => {
+    const el = byId.get(id);
+    return el && el.isConnected
+      ? el
+      : document.querySelector(`[data-kite-r="${CSS.escape(id)}"]`);
+  };
+  // An empty class or style counts as none, as a browser draws it.
+  // A recorded picture swap names the copy's own file.
+  const pictured = (el, name) =>
+    (name === 'src' || name === 'poster') &&
+    (el.tagName === 'IMG' || el.tagName === 'VIDEO');
+  const read = el => {
+    const attrs = {};
+    for (const name of el.getAttributeNames().sort())
+      if (tracked(name) || pictured(el, name))
+        attrs[name] = el.getAttribute(name);
+    return [
+      el.getAttribute('class') || null,
+      el.getAttribute('style') || null,
+      attrs,
+    ];
+  };
+  const write = (el, values) => {
+    for (const [i, name] of [
+      [0, 'class'],
+      [1, 'style'],
+    ]) {
+      if ((el.getAttribute(name) || null) === values[i]) continue;
+      if (values[i] === null) el.removeAttribute(name);
+      else el.setAttribute(name, values[i]);
+    }
+    for (const name of el.getAttributeNames())
+      if ((tracked(name) || pictured(el, name)) && !(name in values[2]))
+        el.removeAttribute(name);
+    for (const [name, value] of Object.entries(values[2]))
+      if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+  };
+  // A piece is cleaned again here: nothing it holds may load, run or navigate.
+  const clean = html => {
+    const piece = document.createElement('template');
+    piece.innerHTML = html;
+    piece.content
+      .querySelectorAll(
+        'script, meta, base, link, iframe, frame, object, embed, form'
+      )
+      .forEach(node => node.remove());
+    for (const node of piece.content.querySelectorAll('*'))
+      for (const name of node.getAttributeNames())
+        if (
+          /^on/i.test(name) ||
+          /^\s*javascript:/i.test(node.getAttribute(name))
+        )
+          node.removeAttribute(name);
+    return piece.content;
+  };
+  const apply = (el, change) => {
+    if (!el || !change) return;
+    (change.a || []).forEach(name => el.classList.add(name));
+    (change.r || []).forEach(name => el.classList.remove(name));
+    for (const [prop, raw] of Object.entries(change.s || {})) {
+      if (!raw) {
+        el.style.removeProperty(prop);
+        continue;
+      }
+      const important = raw.endsWith('!important');
+      el.style.setProperty(
+        prop,
+        important ? raw.slice(0, -10) : raw,
+        important ? 'important' : ''
+      );
+    }
+    for (const [name, value] of Object.entries(change.t || {})) {
+      if (!tracked(name) && !pictured(el, name)) continue;
+      if (
+        pictured(el, name) &&
+        value !== null &&
+        /^[a-z][a-z0-9+.-]*:/i.test(value)
+      )
+        continue;
+      if (value === null) el.removeAttribute(name);
+      else el.setAttribute(name, value);
+    }
+    if (change.k) {
+      for (const id of change.k.rm || []) {
+        const gone = find(id);
+        if (gone && gone.parentNode === el) gone.remove();
+      }
+      if (typeof change.k.all === 'string')
+        el.replaceChildren(clean(change.k.all));
+      for (const [anchor, html] of change.k.add || []) {
+        const piece = { content: clean(html) };
+        const next = anchor && find(anchor);
+        if (next && next.parentNode === el)
+          el.insertBefore(piece.content, next);
+        else el.appendChild(piece.content);
+      }
+    }
+  };
+
+  // Each element as the copy first drew it, the desktop page, with its children.
+  const saved = new Map();
+  const savedKids = new Map();
+  const savedById = new Map(byId);
+  for (const el of byId.values()) {
+    saved.set(el, read(el));
+    savedKids.set(el, [...el.childNodes]);
+  }
+  const reshaped = new Set(
+    (recipe.r || []).filter(([, change]) => change.k).map(([id]) => id)
+  );
+  for (const mode of Object.values(recipe.m || {})) {
+    for (const group of mode.c || [])
+      for (const state of group.s)
+        for (const [id, change] of Object.entries(state))
+          if (change.k) reshaped.add(id);
+  }
+
+  let mode = null;
+  let entered = new Map();
+  let enteredKids = new Map();
+  let groups = [];
+  let scroll = null;
+  const enter = next => {
+    // Back to the saved page's own elements: pieces a phone layout inserted are
+    // registered afresh each time it is entered.
+    byId.clear();
+    for (const [id, el] of savedById) byId.set(id, el);
+    for (const [el, values] of saved) write(el, values);
+    for (const id of reshaped) {
+      const el = byId.get(id);
+      if (el && savedKids.has(el)) el.replaceChildren(...savedKids.get(el));
+    }
+    if (next === 'p')
+      for (const [id, change] of recipe.r || []) apply(byId.get(id), change);
+    // Pieces the phone layout inserted are registered, with their starting state.
+    for (const el of document.querySelectorAll('[data-kite-r]')) {
+      const known = byId.get(el.getAttribute('data-kite-r'));
+      if (!known || !known.isConnected)
+        byId.set(el.getAttribute('data-kite-r'), el);
+    }
+    entered = new Map(
+      [...byId.values()].filter(el => el.isConnected).map(el => [el, read(el)])
+    );
+    enteredKids = new Map(
+      [...reshaped]
+        .map(id => byId.get(id))
+        .filter(Boolean)
+        .map(el => [el, [...el.childNodes]])
+    );
+    const rec = (recipe.m || {})[next] || {};
+    groups = (rec.c || []).map(group => ({
+      ...group,
+      at: 0,
+      els: group.e.map(id => byId.get(id)).filter(Boolean),
+    }));
+    for (const group of groups)
+      for (const [id, [left, top]] of Object.entries(group.b || {})) {
+        const el = byId.get(id);
+        if (el) el.scrollTo({ left, top, behavior: 'instant' });
+      }
+    scroll = rec.sc ? { ...rec.sc, at: 'top' } : null;
+    if (hover) clearTimeout(hover.timer);
+    hover = null;
+    mode = next;
+    onScroll();
+  };
+  const show = (group, index) => {
+    for (const el of group.els) {
+      write(el, entered.get(el));
+      if (enteredKids.has(el)) el.replaceChildren(...enteredKids.get(el));
+    }
+    const target = group.s[index] || {};
+    for (const [id, change] of Object.entries(target)) apply(find(id), change);
+    // A strip that scrolls slides to where this state had it, or back to its start.
+    const scrolling = new Set(
+      group.s.flatMap(state => Object.keys(state).filter(id => state[id].sc))
+    );
+    for (const id of scrolling) {
+      const el = find(id);
+      const [left, top] = (target[id] && target[id].sc) ||
+        (group.b && group.b[id]) || [0, 0];
+      if (el) el.scrollTo({ left, top, behavior: 'smooth' });
+    }
+    group.at = index;
+  };
+
+  let lastY = 0;
+  const onScroll = () => {
+    if (!scroll) return;
+    const y = scrollY;
+    const state = y < scroll.t ? 'top' : y >= lastY ? 'd' : 'u';
+    lastY = y;
+    if (state === scroll.at) return;
+    const els = new Set(
+      [...Object.keys(scroll.d), ...Object.keys(scroll.u)]
+        .map(id => byId.get(id))
+        .filter(Boolean)
+    );
+    for (const el of els) write(el, entered.get(el));
+    if (state !== 'top')
+      for (const [id, change] of Object.entries(scroll[state]))
+        apply(byId.get(id), change);
+    scroll.at = state;
+  };
+
+  // On the window, so it runs before any builder script's listener.
+  window.addEventListener(
+    'click',
+    event => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      for (
+        let el = target.closest('[data-kite-r]');
+        el;
+        el = el.parentElement && el.parentElement.closest('[data-kite-r]')
+      ) {
+        const id = el.getAttribute('data-kite-r');
+        const group = groups.find(g => g.k[id]);
+        if (!group) continue;
+        const moves = group.k[id];
+        // A second click on a control that opened something closes it; a move
+        // recorded from another state stands in for one never seen from this one,
+        // unless it leads to what already shows.
+        const stand = 0 in moves ? moves[0] : Object.values(moves)[0];
+        const next =
+          group.at in moves
+            ? moves[group.at]
+            : moves[0] === group.at || stand === group.at
+              ? 0
+              : stand;
+        if (next === undefined) return;
+        // A recorded control has one owner: the recording, not a builder script.
+        event.stopImmediatePropagation();
+        const link = el.closest('a[href]');
+        if (
+          link &&
+          /^(#!?|javascript:.*)$/i.test(
+            (link.getAttribute('href') || '').trim()
+          )
+        )
+          event.preventDefault();
+        show(group, next);
+        return;
+      }
+    },
+    true
+  );
+
+  // A menu the mouse opens (recipe group ``h``) stays shown while the mouse is on
+  // its item or on what it showed, and closes a moment after it leaves both, so
+  // the mouse can cross the gap between them. A tap opens it, as a touch
+  // screen with the desktop layout cannot hover.
+  let hover = null;
+  const hoverOf = target => {
+    for (
+      let el = target.closest('[data-kite-r]');
+      el;
+      el = el.parentElement && el.parentElement.closest('[data-kite-r]')
+    ) {
+      const id = el.getAttribute('data-kite-r');
+      const group = groups.find(g => g.h && id in g.h);
+      if (group) return { group, el, state: group.h[id], timer: null };
+    }
+    return null;
+  };
+  // What the open menu showed: the parts it changed, but of a part around its
+  // item (a header or body that took a class, a portal it filled) only the
+  // pieces put into it, so the rest of that part is not the menu.
+  const within = (node, open) =>
+    open.el.contains(node) ||
+    Object.entries(open.group.s[open.state] || {}).some(([id, change]) => {
+      const el = find(id);
+      if (!el) return false;
+      if (!el.contains(open.el)) return el.contains(node);
+      return ((change.k && change.k.add) || []).some(([, html]) => {
+        const first = /data-kite-r="([^"]+)"/.exec(html);
+        const piece = first && find(first[1]);
+        return !!piece && !piece.contains(open.el) && piece.contains(node);
+      });
+    });
+  const closeHover = () => {
+    if (!hover) return;
+    clearTimeout(hover.timer);
+    if (hover.group.at === hover.state) show(hover.group, 0);
+    hover = null;
+  };
+  const openHover = next => {
+    if (hover && hover.el === next.el) {
+      clearTimeout(hover.timer);
+      hover.timer = null;
+      return;
+    }
+    closeHover();
+    show(next.group, next.state);
+    hover = next;
+  };
+  const leaveSoon = () => {
+    if (hover && !hover.timer) hover.timer = setTimeout(closeHover, 300);
+  };
+  let touch = false;
+  addEventListener(
+    'pointerdown',
+    event => {
+      touch = event.pointerType === 'touch' || event.pointerType === 'pen';
+    },
+    true
+  );
+  addEventListener(
+    'pointerover',
+    event => {
+      if (event.pointerType !== 'mouse') return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const next = hoverOf(target);
+      // Another item's menu takes over, even where this one changed a part around both.
+      if (next && (!hover || next.el !== hover.el)) {
+        openHover(next);
+        return;
+      }
+      if (hover && within(target, hover)) {
+        clearTimeout(hover.timer);
+        hover.timer = null;
+        return;
+      }
+      if (next) openHover(next);
+      else leaveSoon();
+    },
+    true
+  );
+  addEventListener(
+    'pointerout',
+    event => {
+      if (event.pointerType === 'mouse' && !event.relatedTarget) leaveSoon();
+    },
+    true
+  );
+  // First tap on an item opens its menu; the next follows its link.
+  window.addEventListener(
+    'click',
+    event => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      if (hover && !within(target, hover) && touch) closeHover();
+      if (!touch) return;
+      const next = hoverOf(target);
+      if (!next || (hover && hover.el === next.el)) return;
+      if (groups.some(g => g.k[next.el.getAttribute('data-kite-r')])) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openHover(next);
+    },
+    true
+  );
+
+  const pick = () => (innerWidth < (recipe.p || 768) ? 'p' : 'd');
+  addEventListener('resize', () => {
+    if (pick() !== mode) enter(pick());
+  });
+  addEventListener('scroll', () => requestAnimationFrame(onScroll), {
+    passive: true,
+  });
+  enter(pick());
+})();
+</script></body></html>
