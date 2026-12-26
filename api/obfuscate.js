@@ -74,7 +74,7 @@ module.exports = async (req, res) => {
     const obfuscatedCode = obfuscate(code, variableCandidates, iterationCount);
 
     const banner = makeBanner();
-    const result = `${banner}\n${obfuscatedCode}\n\n${banner}`;
+    const result = `${banner}\n${obfuscatedCode}`;
 
     return res.status(200).json({ success: true, result });
   } catch (err) {
