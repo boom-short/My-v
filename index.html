@@ -1045,7 +1045,7 @@
                     let cursor = 0;
                     jobs.forEach((job, i) => {
                         output += html.slice(cursor, job.index);
-                        output += `<script${job.attrs}>${results[i]}</script>`;
+                        output += `<script${job.attrs}>${results[i]}<\/script>`;
                         cursor = job.index + job.fullMatch.length;
                     });
                     output += html.slice(cursor);
