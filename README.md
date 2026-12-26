@@ -1,4 +1,4 @@
-# BJ Obfuscator
+# Soikat Obfuscator
 
 A JS-Fuck style JavaScript obfuscator: static frontend (`index.html`) +
 a Vercel serverless backend (`api/obfuscate.js`). The obfuscation

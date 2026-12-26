@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+  <title>Soikat JavaScript Obfuscator</title>
+  <meta name="description" content="Obfuscate your JavaScript code to make it unreadable. By Soikat Dev"/>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       SNIPPET — Complete Design System (Merged with Soikat Obfuscator)
+       ════════════════════════════════════════════════════════════════ */
+
+    /* ── Tokens ── */
+    :root {
+      /* Border radius set to 0 for strict square design */
+      --r: 0px; --rs: 0px; --rx: 0px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+    }
+
+    :root, [data-theme=dark] {
+      --bg:   #080809;
+      --bg2:  #0e0e10;
+      --sur:  #141416;
+      --sur2: #1c1c1f;
+      --sur3: #242428;
+      --bd:   #2a2a2e;
+      --bd2:  #1e1e22;
+      --tx:   #e2ddd6;
+      --tm:   #8a8680;
+      --td:   #56534e;
+      --ac:   #c8b88a;
+      --aci:  #120f08;
+      --acs:  #ddd0aa;
+      --ok:   #6dbd8a;
+      --err:  #e06c75;
+      --wrn:  #e5c07b;
+      --info: #61afef;
+      --sh:   0 8px 40px rgba(0,0,0,.55);
+      --shs:  0 2px 16px rgba(0,0,0,.4);
+      --code: #0b0b0c;
+      color-scheme: dark;
+    }
+
+    [data-theme=light] {
+      --bg:   #f0e9d8;
+      --bg2:  #e8dfc8;
+      --sur:  #faf5ea;
+      --sur2: #efe6d0;
+      --sur3: #e6dcc8;
+      --bd:   #d8ccb0;
+      --bd2:  #e2d9c0;
+      --tx:   #1e1c18;
+      --tm:   #6e6558;
+      --td:   #a89e8c;
+      --ac:   #1a1815;
+      --aci:  #faf5ea;
+      --acs:  #000;
+      --ok:   #3d7a52;
+      --err:  #c0392b;
+      --wrn:  #a0760a;
+      --info: #1a6fa0;
+      --sh:   0 8px 40px rgba(60,50,20,.14);
+      --shs:  0 2px 16px rgba(60,50,20,.1);
+      --code: #ede5cf;
+      color-scheme: light;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    /* True Responsive Base Typography */
+    html { 
+      font-size: 16px; 
+      scroll-behavior: smooth; 
+      overflow-x: hidden; 
+      width: 100%; 
+    }
+    
+    @media (max-width: 480px) {
+      html { font-size: 14.5px; } /* Slightly smaller for small mobile screens */
+    }
+    @media (min-width: 1440px) {
+      html { font-size: 17px; } /* Scales up nicely on large desktop monitors */
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; display: none !important; }
+    ::-webkit-scrollbar-thumb { background: var(--bd); border-radius: 0; }
+    ::selection { background: var(--ac); color: var(--aci); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; }
+
+    /* ── Typography helpers ── */
+    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+    .font-mono    { font-family: 'Ubuntu Mono', 'JetBrains Mono', monospace; }
+    .muted        { color: var(--tm); }
+    .dim          { color: var(--td); }
+    .sep          { color: var(--td); margin: 0 .1rem; }
+    .req          { color: var(--ac); }
+    .opt          { font-weight: 400; }
+    
+    /* ── CONTAINER SPACING FIX FOR ALL DEVICES (DESKTOP MODE INCLUDED) ── */
+    .container { 
+      width: 95%; 
+      max-width: 1200px; 
+      margin: 0 auto; 
+    }
+
+    /* Z-index stacking */
+    .navbar, main, #app, .modal-overlay, #toasts, .drawer-overlay, .verify-banner {
+      position: relative; z-index: 1;
+    }
+    .navbar         { z-index: 100; }
+    .drawer-overlay { z-index: 200; }
+    .modal-overlay  { z-index: 300; }
+    #toasts         { z-index: 500; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: .4rem; font-weight: 600; font-size: .85rem;
+      padding: .65rem 1.2rem; border-radius: var(--rs); /* 0px */
+      border: 1px solid transparent; cursor: pointer;
+      white-space: nowrap; text-decoration: none; font-family: 'Inter', sans-serif;
+      transition: transform .14s var(--ease), box-shadow .14s var(--ease),
+                  filter .14s var(--ease), background .14s, border-color .14s;
+    }
+    .btn-primary { background: var(--ac); color: var(--aci); border-color: var(--ac); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shs); filter: brightness(1.06); }
+    .btn-ghost   { background: transparent; color: var(--tx); border-color: var(--bd); }
+    .btn-ghost:hover { border-color: var(--tm); background: var(--sur2); transform: translateY(-1px); }
+    .btn-sm      { padding: .45rem .85rem; font-size: .8rem; }
+    .btn-lg      { padding: .75rem 1.5rem; font-size: .95rem; }
+    .btn-full    { width: 100%; justify-content: center; }
+
+    /* ── Cards & Inputs ── */
+    .card {
+      background: var(--sur); border: 1px solid var(--bd);
+      border-radius: var(--r); /* 0px */
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .card:hover { border-color: var(--td); }
+    
+    .field-label { font-size: .85rem; font-weight: 600; color: var(--tm); display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .field-input {
+      background: var(--sur2); border: 1px solid var(--bd);
+      border-radius: var(--rx); /* 0px */
+      padding: .85rem;
+      color: var(--tx); font-size: .9rem; font-family: 'Ubuntu Mono', monospace;
+      outline: none; transition: border-color .13s; width: 100%;
+      resize: vertical;
+    }
+    .field-input:focus { border-color: var(--ac); }
+    .field-input::placeholder { color: var(--td); }
+
+    /* Toggle switch */
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .75rem .95rem;
+      background: var(--sur2); border: 1px solid var(--bd);
+      border-radius: var(--rx); /* 0px */
+      gap: .75rem;
+      width: 100%;
+    }
+    .toggle-title { font-size: .85rem; font-weight: 600; color: var(--tx); }
+    .toggle-sub   { font-size: .75rem; margin-top: .05rem; color: var(--tm); }
+    .toggle-switch { position: relative; display: inline-block; cursor: pointer; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track {
+      display: block; width: 38px; height: 20px; border-radius: 0; /* Square toggles */
+      background: var(--bd); position: relative; transition: background .18s;
+    }
+    .toggle-thumb {
+      position: absolute; top: 3px; left: 3px;
+      width: 14px; height: 14px; border-radius: 0; /* Square toggles */
+      background: var(--tm); transition: left .18s var(--ease), background .18s;
+    }
+    .toggle-switch input:checked ~ .toggle-track { background: var(--ac); }
+    .toggle-switch input:checked ~ .toggle-track .toggle-thumb { left: 21px; background: var(--aci); }
+
+    /* ── Theme Dropdown Styles ── */
+    .theme-picker-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .theme-picker-btn {
+      background: var(--sur2);
+      border: 1px solid var(--bd);
+      color: var(--tm);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rx); /* 0px */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .theme-picker-btn:hover {
+      color: var(--tx);
+    }
+    .theme-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 0.5rem;
+      background: var(--sur);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      width: 180px;
+      padding: 0.5rem;
+      box-shadow: var(--sh);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.2s var(--ease);
+      z-index: 500;
+    }
+    .theme-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .theme-dd-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--tm);
+      letter-spacing: 0.05em;
+      padding: 0.5rem;
+      text-transform: uppercase;
+    }
+    .theme-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--tx);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .theme-option:hover {
+      background: var(--sur2);
+    }
+    .theme-color-circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      position: relative;
+    }
+    .theme-option.active .theme-color-circle::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--bg2) 92%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--bd) 60%, transparent);
+      transition: background .3s;
+    }
+    .nav-inner {
+      display: flex; align-items: center; gap: .6rem; height: 60px;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem;
+      display: flex; align-items: center; gap: .4rem; flex-shrink: 0; cursor: pointer;
+      letter-spacing: -.01em;
+    }
+    .brand-mark { color: var(--ac); }
+    .nav-links { display: flex; align-items: center; gap: .2rem; margin-left: 1rem; }
+    .nav-link {
+      padding: .45rem .8rem; border-radius: var(--rx); /* 0px */
+      font-size: .9rem; color: var(--tm); font-weight: 500;
+      transition: color .13s, background .13s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--tx); background: var(--sur2); }
+    .nav-actions { margin-left: auto; display: flex; align-items: center; gap: .6rem; }
+    .nav-auth-group { display: flex; align-items: center; gap: .5rem; }
+    
+    /* Theme button */
+    .theme-btn {
+      width: 44px; height: 23px; border-radius: 0; /* Square */
+      border: 1px solid var(--bd); background: var(--sur2);
+      cursor: pointer; position: relative; flex-shrink: 0;
+      transition: border-color .2s;
+    }
+    .theme-btn .knob {
+      position: absolute; top: 2.5px; left: 2.5px;
+      width: 16px; height: 16px; border-radius: 0; /* Square */
+      background: var(--ac); transition: left .22s var(--ease);
+    }
+    [data-theme=light] .theme-btn .knob { left: 23px; }
+
+    /* Hamburger */
+    .ham-btn {
+      display: none; width: 36px; height: 36px;
+      background: var(--sur2); border: 1px solid var(--bd);
+      color: var(--tm); border-radius: var(--rx); /* 0px */
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    
+    /* Mobile / Tablet adjustments */
+    @media (max-width: 768px) {
+      .ham-btn { display: flex; }
+      .nav-links { display: none; }
+      .nav-auth-group { display: none; }
+    }
+
+    /* ── Mobile drawer ── */
+    .drawer-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.78);
+      opacity: 0; visibility: hidden;
+      transition: opacity .22s, visibility .22s;
+    }
+    .drawer-overlay.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; height: 100%;
+      width: min(85vw, 320px); background: var(--sur);
+      border-left: 1px solid var(--bd);
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .26s var(--ease);
+    }
+    .drawer-overlay.open .drawer { transform: translateX(0); }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem; border-bottom: 1px solid var(--bd);
+    }
+    .drawer-close {
+      width: 32px; height: 32px; border-radius: var(--rx); /* 0px */
+      background: var(--sur2); border: 1px solid var(--bd);
+      color: var(--tm); font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 1rem; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      letter-spacing: .08em; color: var(--td); padding: .5rem .6rem .3rem;
+    }
+    .drawer-item {
+      display: flex; align-items: center; gap: .6rem;
+      padding: .65rem .75rem; border-radius: var(--rx); /* 0px */
+      font-size: .95rem; font-weight: 500; color: var(--tm);
+      transition: background .12s, color .12s;
+      cursor: pointer; border: none; background: none;
+      width: 100%; text-align: left; font-family: inherit; text-decoration: none;
+    }
+    .drawer-item:hover { background: var(--sur2); color: var(--tx); }
+    body.drawer-open { overflow: hidden; }
+
+    /* ── HOME HERO ── */
+    .hero-section {
+      position: relative; padding: 5rem 0 3rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--bd) 60%, transparent);
+      text-align: center;
+    }
+    .bg-decor { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg-decor svg { width: 100%; height: 100%; display: block; }
+    
+    .hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem 1rem; border-radius: 0; /* Square */
+      border: 1px solid var(--bd);
+      background: color-mix(in srgb, var(--sur2) 80%, transparent);
+      font-size: .75rem; letter-spacing: .09em; color: var(--td);
+    }
+    .kicker-dot { width: 8px; height: 8px; border-radius: 0; background: var(--ac); flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(.85)} }
+    
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+      font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.15; letter-spacing: -.035em;
+    }
+    .hero-accent { color: var(--ac); }
+    .hero-desc { font-size: 1.05rem; line-height: 1.8; color: var(--tm); max-width: 600px; }
+
+    /* ── Layout & Grids (Fixed for full responsiveness) ── */
+    .section { padding: 3rem 0; }
+    
+    /* Option & Blacklist Container */
+    .grid-2 { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 1.5rem; 
+      align-items: start;
+    }
+    
+    /* Blacklist items container */
+    .grid-3 { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); 
+      gap: 0.85rem; 
+    }
+
+    /* Make grid-2 stack on tablets and smaller */
+    @media (max-width: 850px) { 
+      .grid-2 { grid-template-columns: 1fr; } 
+    }
+    /* Enhance grid-3 for very large screens */
+    @media (min-width: 1400px) {
+      .grid-3 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    }
+
+    /* ── How to Use ── */
+    .step-box { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: var(--sur2); border: 1px solid var(--bd); border-radius: var(--rx); /* 0px */ }
+    .step-num { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ac) 15%, transparent); border: 1px dashed var(--ac); color: var(--ac); font-family: 'Space Grotesk', sans-serif; font-weight: 700; border-radius: 0; /* Square */ }
+    .step-content h4 { font-size: .9rem; font-weight: 600; color: var(--tx); margin-bottom: .2rem; }
+    .step-content p { font-size: .75rem; color: var(--tm); }
+
+    /* ── Footer ── */
+    .app-footer { text-align: center; padding: 3rem 0; color: var(--tm); font-size: .85rem; border-top: 1px solid var(--bd); margin-top: 2rem; }
+    .app-footer a { color: var(--ac); text-decoration: underline dotted; }
+
+    /* ── Floating Donate ── */
+    .donate-btn {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: var(--ac); color: var(--aci); border: none;
+      padding: 0.9rem 1.4rem; border-radius: 0; /* Square */
+      font-weight: 600; font-size: .95rem;
+      display: flex; align-items: center; gap: .6rem; cursor: pointer;
+      box-shadow: var(--shs); transition: transform 0.2s, filter 0.2s;
+    }
+    .donate-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+    /* ── Modals & Toasts ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.8);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem; opacity: 0; visibility: hidden;
+      transition: opacity .18s var(--ease), visibility .18s var(--ease);
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal {
+      width: 100%; max-width: 450px; background: var(--sur); border: 1px solid var(--bd);
+      border-radius: var(--r); /* 0px */
+      padding: 2rem; transform: scale(.96) translateY(8px);
+      transition: transform .18s var(--ease);
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+    .modal-title { font-size: 1.4rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; margin-bottom: .75rem; }
+    
+    #toasts {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 500;
+      display: flex; flex-direction: column; gap: .5rem; align-items: flex-start;
+    }
+    .toast {
+      background: color-mix(in srgb, var(--sur) 92%, transparent);
+      border: 1px solid var(--bd); border-radius: var(--rs); /* 0px */
+      padding: .85rem 1.25rem; font-size: .9rem; font-weight: 600;
+      box-shadow: var(--sh); display: flex; align-items: center; gap: .6rem;
+      max-width: 400px; animation: tIn .18s var(--ease) forwards;
+    }
+    .toast.success { border-color: var(--ok); color: var(--ok); }
+    .toast.error { border-color: var(--err); color: var(--err); }
+    .toast.out { animation: tOut .18s var(--ease) forwards; }
+    @keyframes tIn  { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes tOut { to   { opacity: 0; transform: translateY(12px); } }
+
+  </style>
+</head>
+<body>
+
+  <!-- Background Decoration -->
+  <div class="bg-decor" id="bg-decor" aria-hidden="true">
+    <svg id="decor-svg" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner container">
+      <a href="#" class="brand font-display" data-view="home">
+        <span class="brand-mark">⟨/⟩</span>Soikat Obfuscator
+      </a>
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" data-view="home">Home</a>
+        <span class="nav-link" style="cursor:default;">Soikat Dev</span>
+      </nav>
+      <div class="nav-actions">
+        
+        <!-- Theme Color Picker Dropdown -->
+        <div class="theme-picker-wrapper" id="theme-picker-wrapper">
+          <button class="theme-picker-btn" id="theme-picker-btn" aria-label="Pick Theme Color">
+            <i class="fas fa-palette"></i>
+          </button>
+          <div class="theme-dropdown" id="theme-dropdown">
+            <div class="theme-dd-label">Theme</div>
+            <div class="theme-option" data-color="#c8b88a">Gold <span class="theme-color-circle" style="background:#c8b88a; color:#c8b88a"></span></div>
+            <div class="theme-option" data-color="#8b5cf6">Violet <span class="theme-color-circle" style="background:#8b5cf6; color:#8b5cf6"></span></div>
+            <div class="theme-option" data-color="#0ea5e9">Sky <span class="theme-color-circle" style="background:#0ea5e9; color:#0ea5e9"></span></div>
+            <div class="theme-option" data-color="#10b981">Emerald <span class="theme-color-circle" style="background:#10b981; color:#10b981"></span></div>
+            <div class="theme-option" data-color="#f43f5e">Rose <span class="theme-color-circle" style="background:#f43f5e; color:#f43f5e"></span></div>
+            <div class="theme-option" data-color="#f59e0b">Amber <span class="theme-color-circle" style="background:#f59e0b; color:#f59e0b"></span></div>
+          </div>
+        </div>
+
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle theme"><span class="knob"></span></button>
+        <button class="ham-btn" id="ham-btn" aria-label="Menu">
+          <svg width="17" height="13" viewBox="0 0 17 13" fill="none">
+            <rect width="17" height="2" rx="1" fill="currentColor"/>
+            <rect y="5.5" width="13" height="2" rx="1" fill="currentColor"/>
+            <rect y="11" width="9" height="2" rx="1" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ MOBILE DRAWER ═══ -->
+  <div class="drawer-overlay" id="drawer-overlay">
+    <div class="drawer">
+      <div class="drawer-head">
+        <span class="font-display" style="font-weight:700">Soikat Obfuscator</span>
+        <button class="drawer-close" id="drawer-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-label">NAVIGATE</div>
+        <a href="#" class="drawer-item">Home</a>
+        <span class="drawer-item" style="cursor:default;">Soikat Dev</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="app">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-inner">
+        <div class="hero-kicker font-mono">
+          <span class="kicker-dot"></span>
+          Protect your code · 100% Free
+        </div>
+        <h1 class="hero-title font-display">
+          Make your JS unreadable.<br/><span class="hero-accent">Permanently secure.</span>
+        </h1>
+        <p class="hero-desc muted">
+          Advanced obfuscation for Raw JS & Full HTML files. Prevent reverse engineering and protect your logic with a single click. (Cloud Engine)
+        </p>
+      </div>
+    </section>
+
+    <!-- Tool Section -->
+    <div class="container section">
+      
+      <!-- Input Area -->
+      <div class="card mb-6" style="margin-bottom: 2rem;">
+        <label class="field-label">
+          <span><i class="fas fa-code mr-1"></i> Input Code</span>
+          <span class="muted">Length: <strong id="input-code-length" class="hero-accent">0</strong></span>
+        </label>
+        <textarea id="input-code" placeholder="Enter your JavaScript or full HTML code here..." class="field-input" style="min-height: 220px;">alert('XSS')</textarea>
+
+        <!-- File Upload -->
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-top:1rem; flex-wrap:wrap;">
+          <input type="file" id="file-upload" accept=".html,.htm,.js,.txt" style="display:none;"/>
+          <button type="button" id="upload-button" class="btn btn-ghost btn-sm">
+            <i class="fas fa-upload"></i> Upload File (.html / .js)
+          </button>
+          <span class="muted" id="upload-filename" style="font-size:0.85rem;"></span>
+        </div>
+        <p class="muted" style="font-size:0.8rem; margin-top:0.5rem;">
+          Upload a full HTML file (with CSS &amp; JS) — only the code inside &lt;script&gt; tags
+          gets obfuscated; your HTML markup and CSS stay untouched.
+        </p>
+      </div>
+
+      <!-- Obfuscate Action -->
+      <div style="margin-bottom: 2rem; text-align: center;">
+        <button type="button" id="obfuscate-button" class="btn btn-primary" style="width: 100%; font-size: 1.05rem; padding: 1rem; border-radius: var(--rs);">
+          <i class="fas fa-lock"></i> Obfuscate Code
+        </button>
+      </div>
+
+      <!-- Output Area (Hidden by Default) -->
+      <div id="output-container" class="card mb-6" style="margin-bottom: 2rem; display: none;">
+        <label class="field-label">
+          <span><i class="fas fa-shield-alt mr-1"></i> Output Code</span>
+          <span class="muted">Length: <strong id="output-code-length" class="hero-accent">0</strong></span>
+        </label>
+        <textarea id="output-code" readonly class="field-input" style="min-height: 220px; background: var(--code);"></textarea>
+        
+        <!-- Actions Bar -->
+        <div style="display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap;">
+          <button type="button" id="copy-button" class="btn btn-ghost btn-sm">
+            <i class="fas fa-copy"></i> Copy
+          </button>
+          <button type="button" id="download-button" class="btn btn-ghost btn-sm">
+            <i class="fas fa-download"></i> Download
+          </button>
+          <button type="button" id="run-button" class="btn btn-primary btn-sm" style="margin-left: auto;">
+            <i class="fas fa-play"></i> Run Code
+          </button>
+        </div>
+      </div>
+
+      <!-- Options & Blacklist Grid -->
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        
+        <!-- Options Card -->
+        <div class="card">
+          <h3 class="font-display" style="font-size: 1.2rem; margin-bottom: 0.75rem;"><i class="fas fa-cogs hero-accent"></i> Options</h3>
+          
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">Use variable</div>
+              <div class="toggle-sub">Obfuscate using variables</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="option-use-variable" checked>
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+
+          <div style="margin-top: 0.75rem;">
+            <label class="field-label" style="font-size: 0.8rem;">Variable Candidates (except $ and _)</label>
+            <input type="text" id="option-variable-candidates" class="field-input" style="padding: 0.6rem;" value="가나다あいう">
+          </div>
+
+          <div style="margin-top: 0.75rem;">
+            <label class="field-label" style="font-size: 0.8rem;">Iteration Count (higher = shorter but slower)</label>
+            <input type="number" id="option-iteration-count" min="1" class="field-input" style="padding: 0.6rem;" value="50">
+          </div>
+
+          <div class="toggle-row" style="margin-top: 0.75rem;">
+            <div>
+              <div class="toggle-title">NodeJS</div>
+              <div class="toggle-sub">Add require, module, etc.</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="option-nodejs">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Blacklist Card -->
+        <div class="card">
+          <h3 class="font-display" style="font-size: 1.2rem; margin-bottom: 0.75rem;"><i class="fas fa-ban hero-accent"></i> Blacklist Chars</h3>
+          
+          <div class="grid-3">
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Upper case</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-upper-case" checked><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Lower case</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-lower-case" checked><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Number</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-number"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Space ( )</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-space"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Dollar ($)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-dollar"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Percent (%)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-percent"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Asterisk (*)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-asterisk"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Underscore (_)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-underscore"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Equals (=)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-equals" disabled><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Single (')</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-single-quotes"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Double (" )</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-double-quotes"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Backtick (`)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-backtick"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Dot (.)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-dot"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Slash (/)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-slash"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Backslash (\)</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-backslash"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Curly {}</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-curly-brackets"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+            <div class="toggle-row" style="padding: 0.5rem 0.75rem;">
+              <span class="toggle-title" style="font-size: 0.8rem;">Angle &lt;&gt;</span>
+              <label class="toggle-switch" style="transform: scale(0.85);"><input type="checkbox" id="blacklist-angle-brackets"><span class="toggle-track"><span class="toggle-thumb"></span></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container">
+      <p>Developer Soikat Dev</p>
+      <p>Thx To All Users And Contributors.</p>
+      <p style="margin-top: 0.75rem;">© 2026 Soikat Dev. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Notification Container -->
+  <div id="toasts"></div>
+
+  <!-- UI Theme & Drawer Scripts -->
+  <!-- Developer: Soikat Dev -->
+<script>
+    // Theme toggler (Light/Dark)
+    const savedTheme = localStorage.getItem('snip_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('theme-btn')?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('snip_theme', next);
+    });
+
+    // Color Palette Theme Picker Logic
+    const themePickerBtn = document.getElementById('theme-picker-btn');
+    const themeDropdown = document.getElementById('theme-dropdown');
+    const themeOptions = document.querySelectorAll('.theme-option');
+
+    // Open/Close Dropdown
+    themePickerBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      themeDropdown?.classList.toggle('open');
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!themeDropdown?.contains(e.target) && e.target !== themePickerBtn) {
+        themeDropdown?.classList.remove('open');
+      }
+    });
+
+    // Load saved color
+    const savedAccentColor = localStorage.getItem('soikat_accent_color');
+    if (savedAccentColor) {
+      document.documentElement.style.setProperty('--ac', savedAccentColor);
+      themeOptions.forEach(opt => {
+        if (opt.getAttribute('data-color') === savedAccentColor) {
+          opt.classList.add('active');
+        } else {
+          opt.classList.remove('active');
+        }
+      });
+    } else {
+      themeOptions[0]?.classList.add('active'); // default to Gold
+    }
+
+    // Handle Option Click
+    themeOptions.forEach(option => {
+      option.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const color = option.getAttribute('data-color');
+        document.documentElement.style.setProperty('--ac', color);
+        localStorage.setItem('soikat_accent_color', color);
+        
+        themeOptions.forEach(opt => opt.classList.remove('active'));
+        option.classList.add('active');
+        themeDropdown.classList.remove('open');
+      });
+    });
+
+    // Mobile Drawer / Hamburger logic
+    const hamBtn = document.getElementById('ham-btn');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+    const drawerClose = document.getElementById('drawer-close');
+
+    hamBtn?.addEventListener('click', () => {
+      drawerOverlay?.classList.add('open');
+      document.body.classList.add('drawer-open');
+    });
+
+    drawerClose?.addEventListener('click', () => {
+      drawerOverlay?.classList.remove('open');
+      document.body.classList.remove('drawer-open');
+    });
+
+    drawerOverlay?.addEventListener('click', e => {
+      if (e.target === drawerOverlay) {
+        drawerOverlay.classList.remove('open');
+        document.body.classList.remove('drawer-open');
+      }
+    });
+
+    // Background decoration shapes generator
+    function generateDecor(svg, count = 40) {
+      if (!svg) return;
+      const shapes = ['bracket', 'brace', 'slash', 'semicolon', 'dot', 'hash', 'chevron'];
+      const W = window.innerWidth;
+      const H = window.innerHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const cols = Math.ceil(Math.sqrt(count * (W / H)));
+      const rows = Math.ceil(count / cols);
+      const cellW = W / cols;
+      const cellH = H / rows;
+      let out = '';
+      let placed = 0;
+      for (let r = 0; r < rows && placed < count; r++) {
+        for (let c = 0; c < cols && placed < count; c++) {
+          if (Math.random() < 0.15) continue;
+          const x = c * cellW + cellW * (0.2 + Math.random() * 0.6);
+          const y = r * cellH + cellH * (0.2 + Math.random() * 0.6);
+          const s = 10 + Math.random() * 10;
+          const op = (0.10 + Math.random() * 0.2).toFixed(2);
+          const rot = Math.floor(Math.random() * 30) - 15;
+          const type = shapes[Math.floor(Math.random() * shapes.length)];
+          switch (type) {
+            case 'bracket': out += Math.random() > 0.5 ? `<path d="M${x+s} ${y-s} L${x} ${y} L${x+s} ${y+s}" fill="none" stroke="var(--bd)" stroke-width="1.3" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>` : `<path d="M${x} ${y-s} L${x+s} ${y} L${x} ${y+s}" fill="none" stroke="var(--bd)" stroke-width="1.3" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`; break;
+            case 'brace': out += `<text x="${x}" y="${y}" font-family="JetBrains Mono, monospace" font-size="${s*1.6}" fill="var(--bd)" opacity="${op}" transform="rotate(${rot} ${x} ${y})">${Math.random() > 0.5 ? '{' : '}'}</text>`; break;
+            case 'slash': out += `<line x1="${x-s/2}" y1="${y+s/2}" x2="${x+s/2}" y2="${y-s/2}" stroke="var(--ac)" stroke-width="1.2" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`; break;
+            case 'semicolon': out += `<text x="${x}" y="${y}" font-family="JetBrains Mono, monospace" font-size="${s*1.4}" fill="var(--bd)" opacity="${op}">;</text>`; break;
+            case 'dot': out += `<circle cx="${x}" cy="${y}" r="${s/4}" fill="none" stroke="var(--bd)" stroke-width="1" opacity="${op}"/>`; break;
+            case 'hash': out += `<text x="${x}" y="${y}" font-family="JetBrains Mono, monospace" font-size="${s*1.3}" fill="var(--bd)" opacity="${op}">#</text>`; break;
+            case 'chevron': out += `<text x="${x}" y="${y}" font-family="JetBrains Mono, monospace" font-size="${s*1.2}" fill="var(--ac)" opacity="${op}">&gt;&gt;</text>`; break;
+          }
+          placed++;
+        }
+      }
+      svg.innerHTML = out;
+    }
+    generateDecor(document.getElementById('decor-svg'), 40);
+
+    // Modern Toast Notification
+    const showToast = (message, type = 'success') => {
+      const c = document.getElementById('toasts');
+      if (!c) return;
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+      el.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+      c.appendChild(el);
+      setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 200); }, 3000);
+    };
+
+  </script>
+
+  <!-- OBFUSCATOR LOGIC (Only Cloud API Version) -->
+  <!-- Developer: Soikat Dev -->
+<script>
+    const option = {
+        useVariable: true,
+        nodejs: false
+    };
+
+    const blacklist = {
+        upperCase: true,
+        lowerCase: true,
+        number: false,
+        space: false,
+        dollar: false,          // $
+        percent: false,         // %
+        asterisk: false,        // *
+        underscore: false,      // _
+        equals: false,          // =
+        singleQuotes: false,    // '
+        doubleQuotes: false,    // "
+        backtick: false,        // `
+        dot: false,             // .
+        slash: false,           // /
+        backslash: false,       // \
+        curlyBrackets: false,   // { or }
+        angleBrackets: false    // < or >
+    };
+
+    let inputCode;
+    let outputCode;
+    let optionVariableCandidates;
+    let optionIterationCount;
+
+    window.onload = () => {
+        inputCode = document.getElementById('input-code');
+        outputCode = document.getElementById('output-code');
+        optionVariableCandidates = document.getElementById('option-variable-candidates');
+        optionIterationCount = document.getElementById('option-iteration-count');
+
+        initCodeArea();
+        initOptionArea();
+        initBlacklistArea();
+    };
+
+    const initCodeArea = () => {
+        const inputCodeLength = document.getElementById('input-code-length');
+        const outputCodeLength = document.getElementById('output-code-length');
+
+        inputCode.oninput = () => {
+            inputCodeLength.innerText = inputCode.value.length;
+        };
+
+        outputCode.oninput = () => {
+            outputCodeLength.innerText = outputCode.value.length;
+        };
+
+        // Upload File Logic
+        document.getElementById('upload-button').onclick = () => {
+            document.getElementById('file-upload').click();
+        };
+        document.getElementById('file-upload').onchange = (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                inputCode.value = reader.result;
+                inputCode.oninput();
+                document.getElementById('upload-filename').innerText = file.name;
+                showToast('File loaded: ' + file.name, 'success');
+            };
+            reader.onerror = () => showToast('Failed to read file.', 'error');
+            reader.readAsText(file);
+        };
+
+        const buildPayload = (code, iterationCount) => ({
+            code: code,
+            useVariable: option.useVariable,
+            nodejs: option.nodejs,
+            iterationCount: iterationCount,
+            variableCandidates: optionVariableCandidates.value,
+            upperCase: blacklist.upperCase,
+            lowerCase: blacklist.lowerCase,
+            number: blacklist.number,
+            space: blacklist.space,
+            dollar: blacklist.dollar,
+            percent: blacklist.percent,
+            asterisk: blacklist.asterisk,
+            underscore: blacklist.underscore,
+            equals: blacklist.equals,
+            singleQuotes: blacklist.singleQuotes,
+            doubleQuotes: blacklist.doubleQuotes,
+            backtick: blacklist.backtick,
+            dot: blacklist.dot,
+            slash: blacklist.slash,
+            backslash: blacklist.backslash,
+            curlyBrackets: blacklist.curlyBrackets,
+            angleBrackets: blacklist.angleBrackets
+        });
+
+        // Calls the obfuscate API for one snippet of raw JS; returns the
+        // obfuscated code with its "/* Obfuscated at ... */" banner stripped.
+        const obfuscateSnippet = (code, iterationCount) => {
+            return fetch('/api/obfuscate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(buildPayload(code, iterationCount))
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success !== true) {
+                    const errorMsg = data.error || (data.detail && (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail))) || 'Unknown Error';
+                    throw new Error(errorMsg);
+                }
+                return data.result.replace(/^\/\*.*?\*\/\s*/, '');
+            });
+        };
+
+        // Finds every <script> block in a full HTML document and obfuscates
+        // only the inline JS inside it, leaving all HTML/CSS/markup and any
+        // <script src="..."> (external file) references completely untouched.
+        const obfuscateHtmlScriptsOnly = (html, iterationCount) => {
+            const scriptTagRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+            const jobs = [];
+            let match;
+            while ((match = scriptTagRe.exec(html)) !== null) {
+                const attrs = match[1] || '';
+                const inner = match[2] || '';
+                const hasSrc = /\bsrc\s*=/i.test(attrs);
+                const typeMatch = attrs.match(/\btype\s*=\s*["']([^"']*)["']/i);
+                const type = typeMatch ? typeMatch[1].toLowerCase() : '';
+                const isNonJsType = type && type !== 'module'
+                    && type.indexOf('javascript') === -1
+                    && type !== 'text/babel';
+
+                if (hasSrc || isNonJsType || inner.trim() === '') {
+                    continue; // leave external scripts / non-JS script blocks / empty blocks untouched
+                }
+
+                jobs.push({
+                    fullMatch: match[0],
+                    attrs: attrs,
+                    inner: inner,
+                    index: match.index
+                });
+            }
+
+            if (jobs.length === 0) {
+                return Promise.resolve({ html: html, obfuscatedCount: 0 });
+            }
+
+            return Promise.all(jobs.map(job => obfuscateSnippet(job.inner, iterationCount)))
+                .then(results => {
+                    let output = '';
+                    let cursor = 0;
+                    jobs.forEach((job, i) => {
+                        output += html.slice(cursor, job.index);
+                        output += `<script${job.attrs}>${results[i]}</script>`;
+                        cursor = job.index + job.fullMatch.length;
+                    });
+                    output += html.slice(cursor);
+
+                    const banner = `<!-- Obfuscated by Soikat Obfuscator at ${new Date().toISOString()} -->\n`;
+                    return { html: banner + output, obfuscatedCount: jobs.length };
+                });
+        };
+
+        document.getElementById('obfuscate-button').onclick = () => {
+            const iterationCount = parseInt(optionIterationCount.value) || 50; 
+            let rawInput = inputCode.value;
+
+            if (rawInput === '') {
+                showToast('Please enter some code first!', 'error');
+                return;
+            }
+
+            if (iterationCount < 1) {
+                alert('The iteration count of the random function must be a natural number.');
+                return;
+            }
+
+            const isHtml = /<script[\s>]/i.test(rawInput) || /<html[\s>]/i.test(rawInput);
+
+            const btn = document.getElementById('obfuscate-button');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing via API...';
+            btn.disabled = true;
+
+            const finish = () => {
+                btn.innerHTML = '<i class="fas fa-lock"></i> Obfuscate Code';
+                btn.disabled = false;
+            };
+
+            const deliver = (finalResult, isHtmlOutput) => {
+                if (finalResult.length > 100000) {
+                    outputCode.value = "/*\n  SUCCESS!\n  Your code is very large (" + finalResult.length + " bytes).\n  To prevent your mobile browser from freezing or reloading,\n  it has been AUTOMATICALLY DOWNLOADED to your device instead of displaying here.\n*/";
+                } else {
+                    outputCode.value = finalResult;
+                }
+
+                outputCode.oninput();
+                document.getElementById('output-container').style.display = 'flex';
+
+                // Direct Download functionality
+                const blob = new Blob([finalResult], { type: isHtmlOutput ? 'text/html' : 'text/javascript' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = isHtmlOutput ? 'Soikat_Obfuscated.html' : 'Soikat_Obfuscated.js';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast('Success & Auto-Downloaded!', 'success');
+            };
+
+            if (isHtml) {
+                obfuscateHtmlScriptsOnly(rawInput, iterationCount)
+                    .then(({ html, obfuscatedCount }) => {
+                        finish();
+                        if (obfuscatedCount === 0) {
+                            showToast('No inline <script> code found to obfuscate.', 'error');
+                            return;
+                        }
+                        deliver(html, true);
+                    })
+                    .catch(err => {
+                        finish();
+                        console.error(err);
+                        showToast('API Error: ' + (err.message || 'Unknown Error'), 'error');
+                    });
+            } else {
+                fetch('/api/obfuscate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(buildPayload(rawInput, iterationCount))
+                })
+                .then(res => res.json())
+                .then(data => {
+                    finish();
+                    if (data.success === true) {
+                        deliver(data.result, false);
+                    } else {
+                        let errorMsg = data.error;
+                        if (!errorMsg && data.detail) {
+                            errorMsg = typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail);
+                        }
+                        showToast('API Error: ' + (errorMsg || 'Unknown Error'), 'error');
+                    }
+                })
+                .catch(err => {
+                    finish();
+                    console.error(err);
+                    showToast('Failed to connect to API!', 'error');
+                });
+            }
+        };
+
+        // Run Button Logic
+        document.getElementById('run-button').onclick = () => {
+            let codeToRun = outputCode.value;
+            if(codeToRun.includes('AUTOMATICALLY DOWNLOADED')) return showToast('Check your downloads folder to run large files.', 'error');
+            if(!codeToRun) return showToast('No code to run!', 'error');
+
+            if (codeToRun.toLowerCase().includes('<html') || codeToRun.toLowerCase().includes('<body')) {
+                let blob = new Blob([codeToRun], { type: 'text/html' });
+                window.open(URL.createObjectURL(blob), '_blank');
+            } else {
+                try {
+                    eval(codeToRun);
+                } catch(e) {
+                    showToast('Error running script.', 'error');
+                }
+            }
+        };
+
+        // Copy Button Logic
+        document.getElementById('copy-button').onclick = () => {
+            const codeToCopy = outputCode.value;
+            if(codeToCopy.includes('AUTOMATICALLY DOWNLOADED')) return showToast('Code is in your downloads folder.', 'wrn');
+            if(!codeToCopy) return showToast('Nothing to copy!', 'error');
+            
+            navigator.clipboard.writeText(codeToCopy).then(() => {
+                showToast('Code Copied to Clipboard!', 'success');
+            }).catch(err => {
+                showToast('Failed to copy code.', 'error');
+            });
+        };
+
+        // Download Button Logic
+        document.getElementById('download-button').onclick = () => {
+            showToast('It was already downloaded!', 'success');
+        };
+
+        inputCode.oninput();
+        outputCode.oninput();
+    };
+
+    const initOptionArea = () => {
+        const optionUseVariable = document.getElementById('option-use-variable');
+        const optionNodeJS = document.getElementById('option-nodejs');
+        const blacklistEquals = document.getElementById('blacklist-equals');
+
+        optionUseVariable.onchange = () => {
+            optionVariableCandidates.disabled = !optionUseVariable.checked;
+            optionIterationCount.disabled = !optionUseVariable.checked;
+            blacklistEquals.checked = false;
+            blacklistEquals.disabled = optionUseVariable.checked;
+            option.useVariable = !option.useVariable;
+        };
+        optionNodeJS.onchange = () => {
+            option.nodejs = !option.nodejs;
+        };
+    };
+
+    const initBlacklistArea = () => {
+        const resetResults = () => {}; 
+
+        document.getElementById('blacklist-upper-case').onchange = () => {
+            blacklist.upperCase = !blacklist.upperCase;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-lower-case').onchange = () => {
+            blacklist.lowerCase = !blacklist.lowerCase;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-number').onchange = () => {
+            blacklist.number = !blacklist.number;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-space').onchange = () => {
+            blacklist.space = !blacklist.space;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-dollar').onchange = () => {
+            blacklist.dollar = !blacklist.dollar;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-percent').onchange = () => {
+            blacklist.percent = !blacklist.percent;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-asterisk').onchange = () => {
+            blacklist.asterisk = !blacklist.asterisk;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-underscore').onchange = () => {
+            blacklist.underscore = !blacklist.underscore;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-equals').onchange = () => {
+            blacklist.equals = !blacklist.equals;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-single-quotes').onchange = () => {
+            blacklist.singleQuotes = !blacklist.singleQuotes;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-double-quotes').onchange = () => {
+            blacklist.doubleQuotes = !blacklist.doubleQuotes;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-backtick').onchange = () => {
+            blacklist.backtick = !blacklist.backtick;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-dot').onchange = () => {
+            blacklist.dot = !blacklist.dot;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-slash').onchange = () => {
+            blacklist.slash = !blacklist.slash;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-backslash').onchange = () => {
+            blacklist.backslash = !blacklist.backslash;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-curly-brackets').onchange = () => {
+            blacklist.curlyBrackets = !blacklist.curlyBrackets;
+            resetResults();
+        };
+
+        document.getElementById('blacklist-angle-brackets').onchange = () => {
+            blacklist.angleBrackets = !blacklist.angleBrackets;
+            resetResults();
+        };
+    };
+  </script>
+</body>
+</html>
