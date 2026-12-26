@@ -5,6 +5,21 @@ const MAX_CODE_LENGTH = 200000;     // ~200 KB of input source
 const MAX_ITERATION_COUNT = 300;    // the engine re-runs its "find min code"
                                      // search this many times; each run is O(code length)
 
+// Branding comment wrapped around every obfuscated result.
+const TELEGRAM_LINK = 'https://t.me/BJ_DEVS';
+
+// NOTE: Vercel's serverless functions run with the server's clock, which is
+// UTC by default. If you want the timestamp in a specific timezone, set the
+// TZ environment variable on the project (e.g. "Asia/Dhaka"), or convert
+// explicitly here instead of using the local Date getters.
+const formatTimestamp = (date) => {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} `
+    + `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+};
+
+const makeBanner = () => `/* Obfuscated at ${formatTimestamp(new Date())} Developer On Telegram ${TELEGRAM_LINK} */`;
+
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -56,7 +71,10 @@ module.exports = async (req, res) => {
     }
 
     const { obfuscate } = createEngine(optionOverrides, blacklistOverrides);
-    const result = obfuscate(code, variableCandidates, iterationCount);
+    const obfuscatedCode = obfuscate(code, variableCandidates, iterationCount);
+
+    const banner = makeBanner();
+    const result = `${banner}\n${obfuscatedCode}\n\n${banner}`;
 
     return res.status(200).json({ success: true, result });
   } catch (err) {
